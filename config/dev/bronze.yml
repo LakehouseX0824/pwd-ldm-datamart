@@ -1,0 +1,13 @@
+environment: dev
+catalog: pwd_ldm_bronze
+landing_schema: batch
+control_schema: control
+audit_table: ingestion_run_log
+event_table: raw_ingestion_events
+source_contracts:
+  cornerstone:
+    employee: {business_key: employee_id, source_object: employee, required_columns: [employee_id]}
+    course: {business_key: course_id, source_object: course, required_columns: [course_id, course_name]}
+    learning_enrollment: {business_key: enrollment_id, source_object: learning_enrollment, required_columns: [enrollment_id, employee_id, course_id]}
+    credit_transaction: {business_key: credit_transaction_id, source_object: credit_transaction, required_columns: [credit_transaction_id, employee_id, transaction_type, credits_delta]}
+# Do not enable source ingestion until source contracts and ownership are approved.
